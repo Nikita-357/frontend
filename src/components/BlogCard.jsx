@@ -1,9 +1,9 @@
 import React from "react";
+import { Link } from "react-router";
 
 const BlogCard = ({ blog }) => {
-  console.log(blog);
   const formatDate = (date) => {
-    return new Date(date).toLocateDateString("en-US", {
+    return new Date(date).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -16,11 +16,13 @@ const BlogCard = ({ blog }) => {
         <Link to={`/blog/${blog._id}`}>{blog.title}</Link>
       </h3>
 
-      <p className="text-gray-600 mb-4 line-clamp-3">{blog.content}</p>
+      <p className="text-gray-600 mb-4 line-clamp-3">
+        {blog.content.substring(0, 150)}...
+      </p>
 
       <div className="flex justify-between items-center text-sm text-gray-500">
         <span>By {blog.author}</span>
-        <span>{formatDate(blog.createdAt)}</span>
+        <span>{formatDate(blog.createdAT)}</span>
       </div>
 
       {blog.tags && blog.tags.length > 0 && (
@@ -29,7 +31,7 @@ const BlogCard = ({ blog }) => {
             return (
               <span
                 key={index}
-                className="inLine-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2"
+                className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2"
               >
                 {tag}
               </span>

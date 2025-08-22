@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 
-
 const Navbar = function () {
   return (
     <header className="bg-blue-600  text-white shadow-lg">

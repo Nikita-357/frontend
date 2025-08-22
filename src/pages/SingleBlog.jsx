@@ -1,32 +1,35 @@
-import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { Link, useParams, useNavigate } from "react-router";
+import { useState, useEffect } from "react";
 import axios from "axios";
-import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
-import { toast } from "react-toastify";
 
 const SingleBlog = function () {
   const { id } = useParams();
-  const navigate = useNavigate();
+
   const [blog, setBlog] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(
     function () {
-      async function fetchSingleBlog() {
+      console.log("Hii");
+
+      async function fetchBlog() {
+        console.log("HELLLOOOO");
+
         try {
           const response = await axios.get(
             `http://localhost:8080/api/v1/blogs/${id}`
           );
+          console.log(response.data);
           setBlog(response.data);
         } catch (error) {
-          console.log(errror);
+          console.error("Error fetching blog:", error);
         } finally {
-          setIsLoading(false);
+          setLoading(false);
         }
       }
-
-      fetchSingleBlog();
+      fetchBlog();
     },
     [id]
   );
@@ -34,15 +37,13 @@ const SingleBlog = function () {
   async function deleteBlog(id) {
     try {
       await axios.delete(`http://localhost:8080/api/v1/blogs/${id}`);
-      toast("Blog deleted!!!");
       navigate("/blogs");
     } catch (error) {
-      console.log(error);
-      toast("Error deleting blog");
+      console.error("Error deleting blog:", error);
     }
   }
 
-  if (isLoading) {
+  if (loading) {
     return (
       <div className="text-center py-12">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
@@ -54,42 +55,41 @@ const SingleBlog = function () {
     return (
       <div className="text-center py-12">
         <h1 className="text-2xl font-bold text-gray-800 mb-4">
-          Blog not Found
+          Blog Not Found
         </h1>
         <Link
           to={"/blogs"}
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+          className="text-blue-600 'text-white' px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
         >
-          Back to All Blogs
+          Back to all blogs
         </Link>
       </div>
     );
   }
 
-  const { author, content, createdAt, tags, title, _id } = blog;
+  const { author, content, createdAT, tags, title, _id } = blog;
 
   return (
     <main>
       <div className="max-w-4xl mx-auto">
         <div className="bg-white rounded-lg shadow-md p-8">
-          {/*header */}
+          {/* {Header} */}
           <div className="mb-b">
             <Link
-              to={"/blog"}
+              to={"/blogs"}
               className="text-blue-600 hover:text-blue-800 mb-4 flex items-center gap-1"
             >
-              <ArrowLeft />
-              Back to All Blogs
+              <ArrowLeft /> Back to all Blogs..
             </Link>
+
             <h1 className="text-4xl font-bold text-gray-800 mb-4">{title}</h1>
 
             <div className="flex justify-between items-center text-gray-600 mb-6">
               <div>
                 <span className="font-medium">By {author}</span>
                 <span className="mx-2">.</span>
-                <span>{createdAt}</span>
+                <span>{createdAT}</span>
               </div>
-
               <button
                 className="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-700 transition-colors"
                 onClick={() => deleteBlog(_id)}
@@ -97,16 +97,14 @@ const SingleBlog = function () {
                 Delete Blog
               </button>
             </div>
-
-            {/*Tags */}
+            {/* {tags} */}
             {tags && tags.length > 0 && (
               <div className="mb-6">
-                {tags.map(function (tag, index) {
+                {tags.map((tag, index) => {
                   return (
                     <span
                       key={index}
-                      className="inline-block bg-blue-100
-                    text-blue-800 text-sm px-3 py-1 rounded-full mr-2"
+                      className="inline-block bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm font-semibold mr-2"
                     >
                       {tag}
                     </span>
@@ -115,9 +113,8 @@ const SingleBlog = function () {
               </div>
             )}
           </div>
-
-          {/* Content */}
-          <div className="prose max-w-none">
+          {/* {content} */}
+          <div>
             <div className="text-gray-700 leading-relaxed whitespace-pre-line text-lg">
               {content}
             </div>

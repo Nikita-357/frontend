@@ -5,7 +5,7 @@ export const dummyBlogs = [
     content: "rt",
     author: "eef",
     tags: ["wef"],
-    createdAT: "2025-08-20T04:57:44.592Z",
+    createdAt: "2025-08-20T04:57:44.592Z",
     __v: 0,
   },
   {
@@ -14,7 +14,7 @@ export const dummyBlogs = [
     content: "rg",
     author: "rg",
     tags: ["erg"],
-    createdAT: "2025-08-20T04:58:04.315Z",
+    createdAt: "2025-08-20T04:58:04.315Z",
     __v: 0,
   },
   {
@@ -23,7 +23,7 @@ export const dummyBlogs = [
     content: "Postman Blog content",
     author: "Postman",
     tags: ["tag1", "tag2", "tag3"],
-    createdAT: "2025-08-20T05:14:18.824Z",
+    createdAt: "2025-08-20T05:14:18.824Z",
     __v: 0,
   },
   {
@@ -32,7 +32,7 @@ export const dummyBlogs = [
     content: "Postman Blog content",
     author: "Postman",
     tags: ["tag1", "tag2", "tag3"],
-    createdAT: "2025-08-20T05:19:17.585Z",
+    createdAt: "2025-08-20T05:19:17.585Z",
     __v: 0,
   },
 ];
